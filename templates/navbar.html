@@ -1,0 +1,19 @@
+{{define "navbar"}}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="/">School App</a>
+    <div class="navbar-nav me-auto">
+      <a class="nav-link" href="/">Students</a>
+      <a class="nav-link" href="/create">Add Student</a>
+      <a class="nav-link" href="/api-demo">API Demo</a>
+      {{if eq .Role "admin"}}
+      <a class="nav-link" href="/users">Users</a>
+      {{end}}
+    </div>
+    {{if .User}}
+    <span class="navbar-text me-3">{{.User}} ({{.Role}})</span>
+    <a class="btn btn-outline-light btn-sm" href="/logout">Logout</a>
+    {{end}}
+  </div>
+</nav>
+{{end}}
